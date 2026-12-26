@@ -1,26 +1,49 @@
-Undergraduate Research Intern at [SysCore Lab.](https://syscore.sejong.ac.kr/), Sejong University.
+I'm **Minjun Park**, an undergraduate research intern at [Sejong University's SysCore Lab](https://syscore.sejong.ac.kr/) and an aspiring cloud security engineer.
 
-Aspiring cloud security engineer. Interested in security monitoring and anomaly detection, AI security (prompt injection), and threat intelligence.
+I build tools to investigate gaps in security logs, audit coding agents, and test alerts against past incidents.
 
-## Now
+## Two gaps in a security log
 
-- [SysCore Lab.](https://syscore.sejong.ac.kr/) — hardware and firmware security analysis of satellite communication equipment
-- [Cloud Club](https://github.com/cloud-club) (10th cohort) — completed the Season 1 study group on CI/CD pipelines with Jenkins and Ansible
-- [Grafana & Friends Seoul](https://github.com/Grafana-Friends-Seoul) — organizing team for community meetups
+I ran two Falco collectors side by side and interrupted one twice. Each tick below is a heartbeat. **Did Falco miss any events?**
 
-## Selected projects
+[![Falco heartbeats from two collectors. A 44.1-second gap on the test collector delayed events. A 41.2-second gap lost events. The control kept reporting.](assets/falco-heartbeats.svg)](https://github.com/cynkai/ebpf-observability-gap/blob/main/docs/experiments.md)
 
-- **[Alarm Study](https://github.com/cynkai/alarm-study)** — Run a local Prometheus, Grafana, and Alertmanager lab and measure how long an alert takes to fire during a simulated service failure. [Set up the alerting lab](https://github.com/cynkai/alarm-study#처음-띄우기)
-- **[Model Behavior Lab](https://github.com/cynkai/model-behavior-lab)** — Plan reproducible experiments on AI model settings and examine the results in a local dashboard. [Run the synthetic demo](https://github.com/cynkai/model-behavior-lab#1-try-it-on-synthetic-demo-data) · [Read the observed benchmark results](https://github.com/cynkai/model-behavior-lab#experimental-results)
-- **[Backtest Review Lab](https://github.com/cynkai/backtest-review-lab)** — Inspect trading evidence, give a verdict, and reproduce it in Go, Rust, Dart, Zig, Python, or Java. [Try a backtest case in English](https://cynkai.github.io/backtest-review-lab/?case=filter&lang=en) · [백테스트 사례 살펴보기](https://cynkai.github.io/backtest-review-lab/?case=filter&lang=ko)
-  - Review your own trades in the browser to compare net profit, fees, and drawdown. [Audit a CSV locally](https://cynkai.github.io/backtest-review-lab/ledger.html?lang=en) · [Compare two runs with sample trades](https://cynkai.github.io/backtest-review-lab/compare.html?lang=en&example=1)
-- **[얼마에 팔까](https://github.com/cynkai/resale-helper)** — Compare secondhand price evidence and estimate net proceeds after costs in a local app. [Run the resale helper](https://github.com/cynkai/resale-helper#실행-방법)
+Only during the **shorter gap**. The 44.1-second gap came from a pause. Falco caught up when it resumed, and the kernel event counter rose by 897 with zero drops. The 41.2-second gap spanned a restart. Events during the outage went unrecorded.
 
-## Papers in preparation
+[실험 기록 읽기](https://github.com/cynkai/ebpf-observability-gap/blob/main/docs/experiments.md) · [gapfind source (archived)](https://github.com/cynkai/ebpf-observability-gap)
 
-- Security analysis of satellite communication equipment (with SysCore Lab)
-- Evaluating LLM coding agents for Sigma detection rule generation — compares rules written zero-shot, few-shot, and by an agent with test feedback against human-written SigmaHQ rules, using public attack logs ([EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)) and collected benign logs; built entirely on public data for reproducibility. Targeting a KCI-indexed journal.
+## Tools you can try
+
+- **[agent-soc](https://github.com/cynkai/agent-soc)** audits coding agent transcripts locally. [Investigate a sample session](https://github.com/cynkai/agent-soc/blob/main/docs/investigate.md) to see what a Git diff leaves out.
+- **[incident-to-promtool](https://github.com/cynkai/incident-to-promtool)** turns Prometheus incidents into regression tests. [Compare two alert rules](https://github.com/cynkai/incident-to-promtool/blob/main/demo/record/review.md).
+- **[git-whatelse](https://github.com/cynkai/git-whatelse)** uses Git history to suggest tests and docs you may have missed. [Try the browser demo](https://cynkai.github.io/git-whatelse/).
+- **[Alarm Study](https://github.com/cynkai/alarm-study)** measures how long an alert takes to fire after a simulated failure. [Run the Prometheus and Grafana lab](https://github.com/cynkai/alarm-study#처음-띄우기).
+
+<details>
+<summary>More projects · AI experiments, backtests, and resale prices</summary>
+
+- **[Model Behavior Lab](https://github.com/cynkai/model-behavior-lab)** compares observed responses across model settings. [Run a synthetic demo](https://github.com/cynkai/model-behavior-lab#1-try-it-on-synthetic-demo-data) · [Read the preliminary results](https://github.com/cynkai/model-behavior-lab#experimental-results)
+- **[Backtest Review Lab](https://github.com/cynkai/backtest-review-lab)** asks whether a higher win rate meant higher profit. [Review five trades](https://cynkai.github.io/backtest-review-lab/?case=filter&lang=en) · [한국어로 풀기](https://cynkai.github.io/backtest-review-lab/?case=filter&lang=ko) · [Audit a CSV locally](https://cynkai.github.io/backtest-review-lab/ledger.html?lang=en) · [Compare two sample runs](https://cynkai.github.io/backtest-review-lab/compare.html?lang=en&example=1)
+- **[얼마에 팔까](https://github.com/cynkai/resale-helper)** compares take-home amounts from a direct sale and a buyback offer after fees and shipping. [Run the app locally](https://github.com/cynkai/resale-helper#실행-방법)
+
+</details>
 
 ## Open source
 
-100+ merged PRs to external projects, including 50+ to [gajae-code](https://github.com/Yeachan-Heo/gajae-code), 25+ to [oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent), and a 32-bit overflow fix to [AD1-tools](https://github.com/al3ks1s/AD1-tools) (forensic image tooling) · [all merged PRs](https://github.com/search?q=author%3Acynkai+is%3Apr+is%3Amerged+-user%3Acynkai&type=pullrequests)
+[100+ merged pull requests](https://github.com/search?q=author%3Acynkai+is%3Apr+is%3Amerged+-user%3Acynkai&type=pullrequests) in other projects, including [50+ in gajae-code](https://github.com/Yeachan-Heo/gajae-code/pulls?q=is%3Apr+is%3Amerged+author%3Acynkai) and [50+ in oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent/pulls?q=is%3Apr+is%3Amerged+author%3Acynkai).
+
+- [AD1-tools #6](https://github.com/al3ks1s/AD1-tools/pull/6) — Fixed a 32-bit offset overflow when reading large forensic images.
+- [gajae-code #7383](https://github.com/Yeachan-Heo/gajae-code/pull/7383) — Prevented a stopped SDK instance from overwriting the next instance's prompt records.
+- [oh-my-openagent #12856](https://github.com/code-yeongyu/oh-my-openagent/pull/12856) — Buffered incoming messages until a listener connected and reported buffer overflows.
+
+## Papers in preparation
+
+- **Satellite communications** — I study hardware and firmware security in satellite communication equipment.
+- **Sigma detection rules** — I compare rules from LLM coding agents with human-written SigmaHQ rules using [public attack logs](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES) and benign logs. I test zero-shot prompting, few-shot prompting, and revisions based on test feedback. I plan to submit this work to a KCI-indexed journal.
+
+My other research interests include anomaly detection, prompt injection, and threat intelligence.
+
+## Community
+
+- I help organize [Grafana & Friends Seoul](https://github.com/Grafana-Friends-Seoul) meetups.
+- I completed the Season 1 [Jenkins and Ansible CI/CD study](https://github.com/cynkai/jenkins-ansible-cicd) with [Cloud Club](https://github.com/cloud-club)'s 10th cohort.
