@@ -2,22 +2,49 @@ I'm **Minjun Park**, an undergraduate research intern at [Sejong University's Sy
 
 I build tools to investigate gaps in security logs, audit coding agents, and test alerts against past incidents.
 
-## Two gaps in a security log
+## Which gap lost events?
 
-I ran two Falco collectors side by side and interrupted one twice. Each tick below is a heartbeat. **Did Falco miss any events?**
+Two Falco security monitors watched the same host, and each logged a heartbeat about every five seconds. I interrupted the test monitor twice. Its first heartbeat after each gap reported **0 dropped events**, but one gap had lost 13 alerts.
 
-[![Falco heartbeats from two collectors. A 44.1-second gap on the test collector delayed events. A 41.2-second gap lost events. The control kept reporting.](assets/falco-heartbeats.svg)](https://github.com/cynkai/ebpf-observability-gap/blob/main/docs/experiments.md)
+![Heartbeats from two Falco monitors. The control never stops. The test monitor goes silent for 44.1 seconds in gap A and 41.2 seconds in gap B. After gap A it reports up 85 seconds, 0 dropped. After gap B it reports up 0 seconds, 0 dropped.](assets/falco-gaps.svg)
 
-Only during the **shorter gap**. The 44.1-second gap came from a pause. Falco caught up when it resumed, and the kernel event counter rose by 897 with zero drops. The 41.2-second gap spanned a restart. Events during the outage went unrecorded.
+Pick one:
 
-[실험 기록 읽기](https://github.com/cynkai/ebpf-observability-gap/blob/main/docs/experiments.md) · [gapfind source (archived)](https://github.com/cynkai/ebpf-observability-gap)
+<details>
+<summary><b>Gap A</b>, 44.1 seconds</summary>
 
-## Tools you can try
+<br>
 
-- **[agent-soc](https://github.com/cynkai/agent-soc)** audits coding agent transcripts locally. [Investigate a sample session](https://github.com/cynkai/agent-soc/blob/main/docs/investigate.md) to see what a Git diff leaves out.
-- **[incident-to-promtool](https://github.com/cynkai/incident-to-promtool)** turns Prometheus incidents into regression tests. [Compare two alert rules](https://github.com/cynkai/incident-to-promtool/blob/main/demo/record/review.md).
-- **[git-whatelse](https://github.com/cynkai/git-whatelse)** uses Git history to suggest tests and docs you may have missed. [Try the browser demo](https://cynkai.github.io/git-whatelse/).
-- **[Alarm Study](https://github.com/cynkai/alarm-study)** measures how long an alert takes to fire after a simulated failure. [Run the Prometheus and Grafana lab](https://github.com/cynkai/alarm-study#처음-띄우기).
+**Not this one.** Falco was only paused, and the kernel kept queuing events for it. All 14 alerts from the gap arrived late.
+
+![The same timeline with alerts as dots. All 14 alerts from gap A are in the test log. None of the 13 alerts from gap B are.](assets/falco-gaps-answer.svg)
+
+</details>
+
+<details>
+<summary><b>Gap B</b>, 41.2 seconds</summary>
+
+<br>
+
+**This one.** Falco had been removed and started again, so nothing was running to record the alerts or to count them as dropped. The clue is "up 0 s": a restart resets the drop counter, so its 0 says nothing about the gap.
+
+![The same timeline with alerts as dots. All 14 alerts from gap A are in the test log. None of the 13 alerts from gap B are.](assets/falco-gaps-answer.svg)
+
+</details>
+
+My tool [gapfind](https://github.com/cynkai/ebpf-observability-gap) tells the two apart from the log · [Experiment record (Korean)](https://github.com/cynkai/ebpf-observability-gap/blob/main/docs/experiments.md)
+
+## Five more records that looked fine
+
+These come from my labs and sample data. Each row links to its evidence.
+
+| The record said | What it left out |
+| :-- | :-- |
+| **Jenkins**<br>`SUCCESS` | The app was answering with HTTP 500.<br>[jenkins-ansible-cicd](https://github.com/cynkai/jenkins-ansible-cicd) · [Deploy and rollback log (Korean)](https://github.com/cynkai/jenkins-ansible-cicd#시나리오와-결과-실서버-2026-10-18) |
+| **Git diff**<br>One edit to a build script | The coding agent also read `.env` and requested an upload.<br>[agent-soc](https://github.com/cynkai/agent-soc) · [Investigate the session](https://github.com/cynkai/agent-soc/blob/main/docs/investigate.md) |
+| **Alert tests**<br>4 of 4 passed | The new rule blamed three different pods in turn.<br>[incident-to-promtool](https://github.com/cynkai/incident-to-promtool) · [Compare the two rules](https://github.com/cynkai/incident-to-promtool/blob/main/demo/churn/review.md) |
+| **Alertmanager**<br>The alert fired | It took 5 min 50 s, then stayed on for about 7 of the outage's 20 minutes.<br>[Alarm Study](https://github.com/cynkai/alarm-study) · [Try it yourself (Korean)](https://github.com/cynkai/alarm-study#해볼-만한-실험) |
+| **Commit**<br>Only the parser changed | Its test had changed in 4 of 5 earlier parser edits.<br>[git-whatelse](https://github.com/cynkai/git-whatelse) · [Browser demo](https://cynkai.github.io/git-whatelse/) |
 
 <details>
 <summary>More projects · AI experiments, backtests, and resale prices</summary>
@@ -30,7 +57,7 @@ Only during the **shorter gap**. The 44.1-second gap came from a pause. Falco ca
 
 ## Open source
 
-[100+ merged pull requests](https://github.com/search?q=author%3Acynkai+is%3Apr+is%3Amerged+-user%3Acynkai&type=pullrequests) in other projects, including [50+ in gajae-code](https://github.com/Yeachan-Heo/gajae-code/pulls?q=is%3Apr+is%3Amerged+author%3Acynkai) and [50+ in oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent/pulls?q=is%3Apr+is%3Amerged+author%3Acynkai).
+[160+ merged pull requests](https://github.com/search?q=author%3Acynkai+is%3Apr+is%3Amerged+-user%3Acynkai&type=pullrequests) in other projects, including [60+ in gajae-code](https://github.com/Yeachan-Heo/gajae-code/pulls?q=is%3Apr+is%3Amerged+author%3Acynkai) and [50+ in oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent/pulls?q=is%3Apr+is%3Amerged+author%3Acynkai).
 
 - [AD1-tools #6](https://github.com/al3ks1s/AD1-tools/pull/6) — Fixed a 32-bit offset overflow when reading large forensic images.
 - [gajae-code #7383](https://github.com/Yeachan-Heo/gajae-code/pull/7383) — Prevented a stopped SDK instance from overwriting the next instance's prompt records.
